@@ -8,6 +8,8 @@ Every check-in is a real Stellar transaction — a 1-stroop (0.0000001 XLM) paym
 carrying the memo `checkin:YYYY-MM-DD:<goal-hash>` — and streaks are rebuilt
 purely from public Horizon history. No server, no database, no "trust me".
 
+**Live demo:** https://tegoons.github.io/orbitforge-stellar/ · **Repo:** https://github.com/tegoons/orbitforge-stellar
+
 ![OrbitForge](assets/screenshot.png)
 
 ## Why Stellar?
