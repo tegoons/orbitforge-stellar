@@ -1,0 +1,21 @@
+{
+  "name": "orbitforge-stellar",
+  "version": "1.0.0",
+  "description": "OrbitForge — daily goal check-in on Stellar testnet (Horizon, Friendbot, memo proofs)",
+  "main": "index.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "node --test",
+    "verify": "node scripts/verify-testnet.mjs",
+    "serve": "npx --yes serve . -l 4173"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^13.3.0"
+  }
+}

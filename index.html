@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrbitForge — daily goal check-in on Stellar testnet</title>
+<meta name="description" content="Forge your orbit: one tiny Stellar testnet transaction a day proves your goal streak. Friendbot-funded, memo-verified, public on Horizon.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='14' fill='%23ffb454'/%3E%3Cellipse cx='50' cy='50' rx='44' ry='18' fill='none' stroke='%237dd3fc' stroke-width='6' transform='rotate(-20 50 50)'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="hero">
+  <div class="orbit" aria-hidden="true"><span class="planet"></span><span class="moon"></span></div>
+  <h1>OrbitForge</h1>
+  <p class="tagline">One tiny transaction a day. A streak nobody can fake.</p>
+  <p class="sub">Daily goal check-in on <strong>Stellar testnet</strong> — Friendbot-funded,
+  each check-in is a 1-stroop payment with memo <code>checkin:YYYY-MM-DD:&lt;goal-hash&gt;</code>,
+  and your streak is rebuilt from public Horizon history. No server, no database, no trust-me.</p>
+  <p class="badge">TESTNET ONLY · free · no real funds · Stellar Hacks: Full Orbit</p>
+</header>
+
+<main>
+  <section class="card" id="account-card">
+    <h2>1 · Your testnet account</h2>
+    <div class="row">
+      <button id="btn-generate" class="primary">Generate testnet account</button>
+      <button id="btn-fund" disabled>Fund with Friendbot</button>
+      <button id="btn-refresh" disabled>Refresh balance &amp; streak</button>
+    </div>
+    <details>
+      <summary>Import an existing testnet secret instead</summary>
+      <div class="row">
+        <input id="import-secret" type="password" placeholder="S… (testnet secret only!)" autocomplete="off">
+        <button id="btn-import">Import</button>
+      </div>
+      <p class="warn">⚠️ Never paste a mainnet secret or a seed phrase anywhere. This app only
+      talks to Horizon <em>testnet</em>; the secret stays in your browser's localStorage.</p>
+    </details>
+    <dl class="kv">
+      <dt>Public key</dt><dd id="pubkey" class="mono">— not generated yet —</dd>
+      <dt>Balance</dt><dd id="balance">—</dd>
+      <dt>Secret</dt><dd id="secret" class="mono muted">hidden (stored locally, testnet only)</dd>
+    </dl>
+    <p id="account-status" class="status" role="status"></p>
+  </section>
+
+  <section class="card" id="checkin-card">
+    <h2>2 · Today's check-in</h2>
+    <label for="goal">Your goal (only its SHA-256 hash goes on-chain)</label>
+    <div class="row">
+      <input id="goal" type="text" placeholder="e.g. Ship OrbitForge to Stellar Hacks" maxlength="120">
+    </div>
+    <p class="muted">Memo preview: <code id="memo-preview">checkin:…</code></p>
+    <div class="row">
+      <button id="btn-checkin" class="primary" disabled>Check in today (1 stroop)</button>
+    </div>
+    <p id="checkin-status" class="status" role="status"></p>
+    <div class="streaks">
+      <div><span id="streak-current" class="big">0</span><small>current streak (days)</small></div>
+      <div><span id="streak-longest" class="big">0</span><small>longest streak</small></div>
+      <div><span id="streak-total" class="big">0</span><small>total check-ins</small></div>
+    </div>
+    <ul id="my-checkins" class="checkins"></ul>
+  </section>
+
+  <section class="card" id="verify-card">
+    <h2>3 · Verify anyone's streak (public)</h2>
+    <p class="muted">Paste any Stellar testnet <code>G…</code> address. OrbitForge reads its
+    Horizon history and rebuilds the streak from check-in memos — no login, nothing to trust.</p>
+    <div class="row">
+      <input id="verify-address" type="text" class="mono" placeholder="G… testnet address">
+      <button id="btn-verify" class="primary">Verify</button>
+      <button id="btn-verify-demo">Try the demo account</button>
+    </div>
+    <p id="verify-status" class="status" role="status"></p>
+    <div class="streaks" id="verify-streaks" hidden>
+      <div><span id="v-current" class="big">0</span><small>current streak</small></div>
+      <div><span id="v-longest" class="big">0</span><small>longest streak</small></div>
+      <div><span id="v-total" class="big">0</span><small>total check-ins</small></div>
+    </div>
+    <ul id="verify-checkins" class="checkins"></ul>
+  </section>
+
+  <section class="card">
+    <h2>How it works</h2>
+    <ol class="how">
+      <li><strong>Generate</strong> a Stellar testnet keypair in your browser (or import one).</li>
+      <li><strong>Friendbot</strong> funds it with free testnet XLM.</li>
+      <li><strong>Check in</strong>: a payment of 0.0000001 XLM (1 stroop) to the OrbitForge app
+        account <code class="mono small" id="app-account">GAMNIJJFPUVDGI25B3YLQKOBFSUIHU2VHA5DBURNKITGWJFVGKTLTVBJ</code> with memo
+        <code>checkin:YYYY-MM-DD:&lt;first 8 hex of SHA-256(goal)&gt;</code> (27 of Stellar's 28 memo bytes).</li>
+      <li><strong>Streak</strong> = consecutive UTC days found in your Horizon transaction history.
+        Same-day repeats count once; yesterday's streak survives until today's check-in.</li>
+      <li><strong>Verify</strong>: anyone can rebuild anyone's streak from Horizon + stellar.expert links.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <p>OrbitForge · built for Stellar Hacks: Full Orbit · Horizon testnet · MIT ·
+  <a href="VERIFICATION.md">live verification</a> · <a href="proof.json">proof.json</a></p>
+</footer>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
