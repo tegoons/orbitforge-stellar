@@ -1,1 +1,21 @@
-{"appAccount":"GAMNIJJFPUVDGI25B3YLQKOBFSUIHU2VHA5DBURNKITGWJFVGKTLTVBJ","checkins":[],"demoUserAccount":"GBA3OVZFSGJR2UYDPEK6CNC6I7UIFKUAGVBKWD2WL5ABSX2RY32SGPVD","horizon":"https://horizon-testnet.stellar.org","network":"Stellar testnet","note":"Run `npm run verify` to Friendbot-fund, submit the check-in tx, and regenerate this file with tx hashes read back from Horizon.","status":"pending-first-verify-run"}
+{
+  "network": "Stellar testnet",
+  "horizon": "https://horizon-testnet.stellar.org",
+  "appAccount": "GAMNIJJFPUVDGI25B3YLQKOBFSUIHU2VHA5DBURNKITGWJFVGKTLTVBJ",
+  "demoUserAccount": "GBA3OVZFSGJR2UYDPEK6CNC6I7UIFKUAGVBKWD2WL5ABSX2RY32SGPVD",
+  "goal": "Ship OrbitForge to Stellar Hacks",
+  "generatedAt": "2026-12-14T12:07:53.790Z",
+  "currentStreak": 1,
+  "longestStreak": 1,
+  "checkins": [
+    {
+      "day": "2026-12-14",
+      "goalHash": "68545a6c",
+      "txHash": "cff5e6a2f711ec6e117537cf228497257ee4489e6af22db9d0bba55bee24a530",
+      "ledger": 6245284,
+      "createdAt": "2026-12-14T12:07:53Z",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/cff5e6a2f711ec6e117537cf228497257ee4489e6af22db9d0bba55bee24a530",
+      "horizonUrl": "https://horizon-testnet.stellar.org/transactions/cff5e6a2f711ec6e117537cf228497257ee4489e6af22db9d0bba55bee24a530"
+    }
+  ]
+}
